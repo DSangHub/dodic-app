@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>dodic.app — Dine Out · Dine In · Connect</title>
+<style>
+:root { --orange: #FF6B35; --teal: #008080; --dark: #1a1a1a; --light: #f8f9fa; --gray: #6c757d; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; color: var(--dark); background: var(--light); }
+header { background: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 100; }
+.logo { font-weight: 800; font-size: 1.5rem; color: var(--orange); }
+.logo span { color: var(--teal); }
+nav a { margin-left: 1.5rem; text-decoration: none; color: var(--dark); font-weight: 500; }
+.hero { background: linear-gradient(135deg, #fff 0%, #fff5f0 100%); padding: 4rem 2rem; text-align: center; }
+h1 { font-size: 3rem; margin-bottom: 1rem; background: linear-gradient(90deg, var(--orange), var(--teal)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.tagline { font-size: 1.4rem; color: var(--gray); max-width: 700px; margin: 0 auto 2rem; }
+.btn { display: inline-block; background: var(--orange); color: white; padding: 0.9rem 2rem; border-radius: 50px; text-decoration: none; font-weight: 600; margin: 0.5rem; }
+.btn-secondary { background: var(--teal); }
+section { padding: 4rem 2rem; max-width: 1100px; margin: 0 auto; }
+h2 { text-align: center; margin-bottom: 2rem; font-size: 2.2rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+.card { background: white; padding: 1.8rem; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+.card h3 { color: var(--teal); margin-bottom: 0.8rem; }
+.privacy { font-size: 0.9rem; max-width: 800px; margin: 2rem auto; padding: 1.5rem; background: #f0fafa; border-left: 4px solid var(--teal); }
+footer { text-align: center; padding: 2rem; color: var(--gray); background: white; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">dodi<span>c</span></div>
+  <div style="display: flex; align-items: center; gap: 1.5rem;">
+    <button id="langToggle" style="background: none; border: 1px solid var(--teal); color: var(--teal); padding: 0.4rem 0.8rem; border-radius: 20px; cursor: pointer; font-weight: 600;">ES</button>
+    <nav>
+      <a href="#how">How it works</a>
+      <a href="#approach">Approach</a>
+      <a href="#rewards">Rewards</a>
+      <a href="#restaurants">For Restaurants</a>
+      <a href="#join">Join</a>
+    </nav>
+  </div>
+</header>
+<section class="hero">
+  <h1>dodic.app</h1>
+  <p class="tagline">Dine Out · Dine In · Connect<br>Stop being a ghost. Start being a regular.</p>
+  <p style="max-width: 650px; margin: 0 auto 1.5rem; font-size: 1.1rem;">Home delivery orders go unnoticed. Walk-in diners are invisible. dodic connects eateries and customers so frequent users get real discounts and perks — driving repeat visits without advertising. Start independent. Own the relationship. Integrate later if you want.</p>
+  <a href="#join" class="btn">Get Early Access</a>
+  <a href="#how" class="btn btn-secondary">See How It Works</a>
+</section>
+<section id="problem">
+  <h2>The Problem</h2>
+  <div class="grid">
+    <div class="card"><h3>Delivery is invisible</h3><p>Fast food and restaurant delivery is just another order. The eatery never knows the repeat customer behind the bag.</p></div>
+    <div class="card"><h3>Dine-in guests are ghosts</h3><p>People walk in, eat, and leave. No easy way for the restaurant to recognize regulars or reward loyalty.</p></div>
+    <div class="card"><h3>Retention costs money</h3><p>Without connection, restaurants keep paying for new customers instead of keeping the ones who already love them.</p></div>
+  </div>
+</section>
+<section id="how">
+  <h2>How dodic Works</h2>
+  <div class="grid">
+    <div class="card"><h3>1. Connect (Solo First)</h3><p>User scans a QR at the table/counter or on the receipt. For delivery, snap a photo of the receipt or upload it — it links straight to their profile. No platform dependency required.</p></div>
+    <div class="card"><h3>2. Visit or Order</h3><p>Dine-in, takeout, or delivery — all count. The restaurant sees the real person, not just a ticket.</p></div>
+    <div class="card"><h3>3. Earn & Redeem</h3><p>Frequent users unlock discounts, free items, or exclusive perks set by the eatery. More visits, better rewards.</p></div>
+  </div>
+</section>
+<section id="approach">
+  <h2>Start Solo, Integrate Later</h2>
+  <div class="grid">
+    <div class="card"><h3>Own the Relationship</h3><p>Launch with QR check-in and delivery receipt photo upload. Restaurants keep their customer list and reward data.</p></div>
+    <div class="card"><h3>No Platform Gate</h3><p>Start immediately without waiting for API approval. Validate retention with local restaurants first.</p></div>
+    <div class="card"><h3>Integrate When Ready</h3><p>Once proven, add optional lightweight delivery helpers or formal integrations. The core value stays independent.</p></div>
+  </div>
+</section>
+<section id="rewards">
+  <h2>Reward Mechanics</h2>
+  <div class="grid">
+    <div class="card"><h3>Points or Visits</h3><p>Restaurants choose: earn points per dollar or per visit. Cross-channel counts toward the same balance.</p></div>
+    <div class="card"><h3>Simple Tiers</h3><p>Regular → Frequent → VIP. Higher tiers unlock better perks.</p></div>
+    <div class="card"><h3>Restaurant Controlled</h3><p>Each eatery sets its own rules, budgets, and offers.</p></div>
+  </div>
+</section>
+<section id="restaurants">
+  <h2>Restaurant Dashboard</h2>
+  <div class="grid">
+    <div class="card"><h3>See Your Regulars</h3><p>View frequent customers, visit history (opt-in data only). Know who is coming back.</p></div>
+    <div class="card"><h3>Set Rewards Easily</h3><p>Create visit-based or spend-based offers in minutes.</p></div>
+    <div class="card"><h3>Retention Analytics</h3><p>Track repeat rate, redemption, and lifetime value.</p></div>
+  </div>
+</section>
+<div class="privacy"><strong>Privacy & Compliance</strong><br>Opt-in required. CCPA-style Notice of Financial Incentive. No sale of personal data. Users can access, delete, or opt out anytime.</div>
+<section id="join" style="text-align: center;">
+  <h2>Ready to Connect?</h2>
+  <p>Join the early list for restaurants and diners in Sacramento and beyond.</p>
+  <a href="mailto:hello@dodic.app" class="btn">hello@dodic.app</a>
+</section>
+<footer><p>&copy; 2026 dodic.app · Built for real customer relationships</p></footer>
+<script>
+const langToggle = document.getElementById('langToggle');
+let isSpanish = false;
+langToggle.addEventListener('click', () => {
+  isSpanish = !isSpanish;
+  langToggle.textContent = isSpanish ? 'EN' : 'ES';
+  // Full translations available in the complete version; this demo toggles the button.
+  alert(isSpanish ? 'Spanish mode (full translations in product)' : 'English mode');
+});
+</script>
+</body>
+</html>
