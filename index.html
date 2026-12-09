@@ -97,12 +97,16 @@ footer { text-align: center; padding: 2rem; color: var(--gray); background: whit
 <script>
 const picker=document.getElementById('langToggle');
 const supported=new Set(Array.from(picker.options,o=>o.value));
-const browser=(navigator.language||'en').split('-')[0];
-let saved;try{saved=localStorage.getItem('dodic_language')}catch{}
-picker.value=supported.has(saved)?saved:supported.has(browser)?browser:'en';
+const originals=[];const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+while(walker.nextNode()){const n=walker.currentNode;if(n.parentElement.closest('script,style,select,.logo'))continue;const key=n.nodeValue.trim();if(key)originals.push([n,n.nodeValue,key]);}
 const notice=document.createElement('p');notice.setAttribute('role','status');notice.style.cssText='text-align:center;padding:.5rem;color:#555';document.querySelector('header').after(notice);
-function show(){notice.textContent=picker.value==='en'?'':'Language preference: '+picker.selectedOptions[0].textContent+'. Full page translation is not yet available.';}
-picker.addEventListener('change',()=>{try{localStorage.setItem('dodic_language',picker.value)}catch{}show()});show();
+let saved;try{saved=localStorage.getItem('dodic_language')}catch{}
+const browser=(navigator.language||'en').split('-')[0];
+const countries={US:'en',GB:'en',AU:'en',MX:'es',ES:'es',AR:'es',CO:'es',CL:'es',PE:'es',BR:'pt',PT:'pt',FR:'fr',DE:'de',IT:'it',CN:'zh',TW:'zh',JP:'ja',KR:'ko',IN:'hi',PK:'ur',SA:'ar',EG:'ar',AE:'ar',VN:'vi',ID:'id',PH:'tl',RU:'ru',BD:'bn',IR:'fa',TR:'tr',TH:'th',NL:'nl',PL:'pl',UA:'uk',IL:'he',KE:'sw',TZ:'sw'};
+let version=0;
+async function apply(lang){const v=++version;picker.value=lang;notice.textContent=lang==='en'?'':'Translating…';try{let t={};if(lang!=='en'){const r=await fetch('/api/translate?lang='+encodeURIComponent(lang));if(!r.ok)throw Error();t=(await r.json()).translations;}if(v!==version)return;for(const [n,raw,key] of originals)n.nodeValue=typeof t[key]==='string'?raw.replace(key,t[key]):raw;document.documentElement.lang=lang;document.documentElement.dir=['ar','ur','fa','he'].includes(lang)?'rtl':'ltr';notice.textContent='';}catch{if(v!==version)return;for(const [n,raw] of originals)n.nodeValue=raw;document.documentElement.lang='en';document.documentElement.dir='ltr';notice.textContent='Translation unavailable. Showing English.';}}
+picker.addEventListener('change',()=>{saved=picker.value;try{localStorage.setItem('dodic_language',saved)}catch{}apply(saved)});
+(async()=>{if(supported.has(saved)){apply(saved);return;}let country='';try{const r=await fetch('/api/translate');if(r.ok)country=(await r.json()).country}catch{}if(version)return;const regional=['IN','PK','CA','CH','BE','SG','PH'].includes(country);const lang=regional&&supported.has(browser)&&browser!=='en'?browser:countries[country]||browser;apply(supported.has(lang)?lang:'en')})();
 </script>
 </body>
 </html>
