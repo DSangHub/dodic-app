@@ -30,7 +30,7 @@ footer { text-align: center; padding: 2rem; color: var(--gray); background: whit
 <header>
   <div class="logo">dodi<span>c</span></div>
   <div style="display: flex; align-items: center; gap: 1.5rem;">
-    <button id="langToggle" style="background: none; border: 1px solid var(--teal); color: var(--teal); padding: 0.4rem 0.8rem; border-radius: 20px; cursor: pointer; font-weight: 600;">ES</button>
+    <label for="langToggle">🌐 <span>Language</span></label><select id="langToggle" aria-label="Language" style="max-width:150px;padding:.4rem;border:1px solid var(--teal);border-radius:8px"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="it">Italiano</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="hi">हिन्दी</option><option value="pa">ਪੰਜਾਬੀ</option><option value="ur">اردو</option><option value="ar">العربية</option><option value="vi">Tiếng Việt</option><option value="id">Bahasa Indonesia</option><option value="tl">Filipino</option><option value="ru">Русский</option><option value="bn">বাংলা</option><option value="ta">தமிழ்</option><option value="gu">ગુજરાતી</option><option value="fa">فارسی</option><option value="tr">Türkçe</option><option value="th">ไทย</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="uk">Українська</option><option value="he">עברית</option><option value="sw">Kiswahili</option></select>
     <nav>
       <a href="#how">How it works</a>
       <a href="#approach">Approach</a>
@@ -95,14 +95,14 @@ footer { text-align: center; padding: 2rem; color: var(--gray); background: whit
 </section>
 <footer><p>&copy; 2026 dodic.app · Built for real customer relationships</p></footer>
 <script>
-const langToggle = document.getElementById('langToggle');
-let isSpanish = false;
-langToggle.addEventListener('click', () => {
-  isSpanish = !isSpanish;
-  langToggle.textContent = isSpanish ? 'EN' : 'ES';
-  // Full translations available in the complete version; this demo toggles the button.
-  alert(isSpanish ? 'Spanish mode (full translations in product)' : 'English mode');
-});
+const picker=document.getElementById('langToggle');
+const supported=new Set(Array.from(picker.options,o=>o.value));
+const browser=(navigator.language||'en').split('-')[0];
+let saved;try{saved=localStorage.getItem('dodic_language')}catch{}
+picker.value=supported.has(saved)?saved:supported.has(browser)?browser:'en';
+const notice=document.createElement('p');notice.setAttribute('role','status');notice.style.cssText='text-align:center;padding:.5rem;color:#555';document.querySelector('header').after(notice);
+function show(){notice.textContent=picker.value==='en'?'':'Language preference: '+picker.selectedOptions[0].textContent+'. Full page translation is not yet available.';}
+picker.addEventListener('change',()=>{try{localStorage.setItem('dodic_language',picker.value)}catch{}show()});show();
 </script>
 </body>
 </html>
