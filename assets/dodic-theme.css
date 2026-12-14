@@ -1,0 +1,127 @@
+/* Shared Dodic restaurant backdrop — decorative only, no JS dependencies. */
+:root {
+  --orange: #ff6b35;
+  --teal: #008080;
+  --warm-ink: #26332e;
+  --warm-muted: #53574f;
+  --warm-paper: #fffaf2;
+  --warm-border: rgba(118, 79, 48, .18);
+}
+
+body.dodic-theme {
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  position: relative;
+  isolation: isolate;
+  color: var(--warm-ink);
+  background: #f5e8d7;
+}
+
+body.dodic-theme::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(110deg, rgba(255,246,232,.65), rgba(255,248,237,.79) 48%, rgba(239,249,242,.68)),
+    url("/assets/restaurant-background.webp") center / cover no-repeat;
+}
+
+/* Landing page: warm panels and transparent sections reveal the photo. */
+.dodic-landing {
+  --gray: var(--warm-muted);
+}
+.dodic-landing header {
+  background: rgba(255, 250, 242, .96);
+  border-bottom: 1px solid var(--warm-border);
+  box-shadow: 0 3px 16px rgba(86, 52, 22, .09);
+}
+.dodic-landing .hero {
+  background: linear-gradient(135deg,rgba(255,250,240,.18),rgba(255,237,219,.28));
+}
+.dodic-landing .hero h1 {
+  background-image: linear-gradient(90deg, #b64c25, #00645e);
+}
+.dodic-landing h2 { color: #263a33; }
+.dodic-landing .card {
+  background: rgba(255, 251, 244, .93);
+  border: 1px solid var(--warm-border);
+  box-shadow: 0 6px 18px rgba(78, 50, 29, .09);
+}
+.dodic-landing .card h3 { color: #006c66; }
+.dodic-landing .privacy {
+  background: rgba(241, 250, 245, .93);
+}
+.dodic-landing footer {
+  background: rgba(255, 250, 242, .94);
+  border-top: 1px solid var(--warm-border);
+}
+
+/* Sign-up and account dashboards preserve opaque input surfaces and contrast. */
+.dodic-join main {
+  background: rgba(255, 251, 245, .95);
+  border: 1px solid var(--warm-border);
+  box-shadow: 0 12px 35px rgba(74, 49, 32, .15);
+}
+.dodic-join h1, .dodic-dashboard h1 { color: #b64c25; }
+.dodic-dashboard section {
+  background: rgba(255, 251, 245, .95);
+  border: 1px solid var(--warm-border);
+  box-shadow: 0 5px 16px rgba(74, 49, 32, .08);
+}
+.dodic-dashboard .points-card {
+  background: rgba(237, 248, 242, .94);
+  border-color: rgba(0, 113, 107, .22);
+}
+.dodic-join input:not([type="checkbox"]), .dodic-join select,
+.dodic-dashboard input:not([type="checkbox"]), .dodic-dashboard select {
+  background-color: #fffdfa;
+  color: #26332e;
+  border-color: #b3a99c;
+}
+.dodic-join a, .dodic-dashboard a, .dodic-qr a { color: #005f59; }
+.dodic-theme :focus-visible {
+  outline: 3px solid #006f67;
+  outline-offset: 3px;
+}
+
+/* On-screen QR styling; preserve the code's white quiet zone when scanning or printing. */
+.dodic-qr canvas {
+  background: white;
+  padding: 8px;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+.dodic-qr button {
+  background: #008080;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font: inherit;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+@media (max-width: 760px) {
+  body.dodic-theme::before {
+    background-position: center, 55% center;
+  }
+  .dodic-landing header { padding: .75rem 1rem; align-items: flex-start; gap: .8rem; }
+  .dodic-landing header > div { flex-wrap: wrap; justify-content: flex-end; gap: .5rem !important; }
+  .dodic-landing nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .35rem .8rem; }
+  .dodic-landing nav a { margin: 0; }
+  .dodic-landing .logo img { width: 86px; height: auto; }
+  .dodic-landing section { padding: 3rem 1rem; }
+  .dodic-landing .grid { grid-template-columns: repeat(auto-fit,minmax(min(100%,280px),1fr)); gap: 1rem; }
+  .dodic-landing .privacy { margin: 1rem; }
+  .dodic-join main { margin: 16px; padding: 20px; }
+  .dodic-dashboard main { padding: 16px; }
+  .dodic-dashboard input, .dodic-dashboard select { max-width: 100%; box-sizing: border-box; }
+}
+@media print {
+  body.dodic-theme { background: #fff !important; color: #000 !important; }
+  body.dodic-theme::before { display: none !important; }
+  .dodic-qr canvas { padding: 0; border-radius: 0; background: #fff; }
+}
